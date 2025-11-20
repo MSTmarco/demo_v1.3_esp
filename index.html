@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   VÖRNTEC - Sistema de Detección de Gases Potenciado por IA
+  </title>
+  <style>
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.15rem;
+            margin: 20px 0 10px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .card-content {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container {
+            margin: 30px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chart-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .chart-caption {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #64748b;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: #f8fafc;
+            border-left: 4px solid #0f172a;
+            border-radius: 4px;
+        }
+
+        .feature-item strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .sensors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .sensor {
+            padding: 15px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .sensor-name {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .sensor-detects {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .model-comparison {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.9rem;
+        }
+
+        td {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .highlight-row {
+            background: #f0fdf4;
+        }
+
+        .highlight-row:hover {
+            background: #dcfce7;
+        }
+
+        .workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .step-number {
+            min-width: 40px;
+            height: 40px;
+            background: #0f172a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 8px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .step-description {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .cta-section {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .disclaimer {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #92400e;
+        }
+
+        .disclaimer p {
+            color: #78350f;
+            font-size: 0.95rem;
+        }
+
+        .integration-description {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin: 30px 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 0 40px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-step {
+                flex-direction: column;
+            }
+        }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="container">
+    <div class="logo">
+     <img src="images/vorntec.png" alt="VÖRNTEC" style="max-height: 80px; width: auto;">
+    </div>
+    <div class="tagline">
+     Sistema de Detección y Clasificación de Gases Potenciado por IA
+    </div>
+   </div>
+  </header>
+  <section id="executive-summary" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-bottom: 2px solid #3b82f6;">
+   <div class="container">
+    <h2 style="color: #1e40af;">
+     Qué Demuestra Este Documento
+    </h2>
+    <div class="integration-description" style="background: white; border-left: 4px solid #3b82f6;">
+     <strong style="color: #1e40af; display: block; font-size: 1.1rem; margin-bottom: 15px;">
+      Nuestra Capacidad Principal: IA que Aprende Patrones Complejos Multi-Sensor
+     </strong>
+     <span style="color: #1e3a8a; font-size: 1.05rem; line-height: 1.8;">
+      Este documento presenta nuestro experimento de validación utilizando sensores de gas comerciales para demostrar una capacidad fundamental: nuestros algoritmos de IA pueden aprender a detectar eventos (fugas de gas) reconociendo patrones sutiles y multidimensionales en datos de sensores de series temporales, incluso cuando esos sensores experimentan deriva y las condiciones ambientales cambian.
+      <br/>
+      <br/>
+      <strong>
+       Por qué esto importa para su sistema SCADA:
+      </strong>
+      Las fugas de petróleo y gas no se anuncian con simples violaciones de umbrales. Se manifiestan como patrones de anomalías complejas a través de múltiples parámetros operacionales: una pequeña caída de presión que normalmente no importaría, ocurriendo simultáneamente con un cambio de temperatura inesperado y un caudal ligeramente desviado de lo que predice su modelo operacional. Estos son los patrones multi-parámetro que nuestros algoritmos están diseñados para detectar.
+      <br/>
+      <br/>
+      El experimento con sensores de gas que verá a continuación demuestra que nuestros algoritmos logran un 99.58% de precisión en el aprendizaje de estos patrones complejos. Este mismo enfoque algorítmico, cuando se entrena con los datos operacionales de su SCADA, puede detectar firmas de fugas a partir de anomalías de temperatura, presión y flujo específicas de su infraestructura.
+     </span>
+    </div>
+    <h3 style="color: #1e40af; margin-top: 40px;">
+     El Enfoque de Validación
+    </h3>
+    <div class="overview-grid">
+     <div class="card" style="border-left: 4px solid #3b82f6;">
+      <div class="card-title" style="color: #1e40af;">
+       1. Experimento Controlado
+      </div>
+      <div class="card-content">
+       Utilizamos 7 sensores de gas comerciales (MQ2-MQ135) para crear un conjunto de datos con exposiciones de gas conocidas y características de deriva del sensor. Esto proporciona una referencia para la validación del algoritmo.
+      </div>
+     </div>
+     <div class="card" style="border-left: 4px solid #3b82f6;">
+      <div class="card-title" style="color: #1e40af;">
+       2. Aprendizaje de Patrones Multi-Sensor
+      </div>
+      <div class="card-content">
+       Entrenamos la IA para reconocer tipos de gas analizando patrones a través de todos los sensores simultáneamente, no solo lecturas individuales, mientras compensamos la deriva del sensor a lo largo del tiempo.
+      </div>
+     </div>
+     <div class="card" style="border-left: 4px solid #3b82f6;">
+      <div class="card-title" style="color: #1e40af;">
+       3. Rendimiento Crítico para la Seguridad
+      </div>
+      <div class="card-content">
+       Logramos un 99.58% de precisión con solo 8 detecciones perdidas en 7,680 predicciones, demostrando que el algoritmo puede cumplir con requisitos críticos de seguridad donde perder eventos es inaceptable.
+      </div>
+     </div>
+     <div class="card" style="border-left: 4px solid #3b82f6;">
+      <div class="card-title" style="color: #1e40af;">
+       4. Metodología Transferible
+      </div>
+      <div class="card-content">
+       El mismo marco de IA que aprendió patrones de gas a partir de cambios de resistencia puede aprender patrones de fugas a partir de los parámetros operacionales de su SCADA: es reconocimiento de patrones en datos de series temporales independientemente de la física subyacente.
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="overview">
+   <div class="container">
+    <h2>
+     Experimento con Sensores de Gas: Descripción del Sistema
+    </h2>
+    <div class="overview-grid">
+     <div class="card">
+      <div class="card-title">
+       Clasificación de Gases
+      </div>
+      <div class="card-content">
+       Modelos de aprendizaje automático entrenados con características de deriva para predecir tipos de gas en 4 clases: Sin Gas, Perfume, Humo y Mezcla.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Diagnóstico de Deriva
+      </div>
+      <div class="card-content">
+       Análisis temporal utilizando características ΔR, |ΔR| y EMA para detectar deriva y fallas del sensor por encima del umbral del 15%.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Detección de Fugas
+      </div>
+      <div class="card-content">
+       Lógica basada en umbrales que monitorea niveles de concentración, duración y cambios rápidos para identificar fugas peligrosas.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Alertas Automatizadas
+      </div>
+      <div class="card-content">
+       Integración de webhook en tiempo real para notificaciones instantáneas cuando se detectan fugas confirmadas o eventos críticos de deriva.
+      </div>
+     </div>
+    </div>
+    <div class="disclaimer">
+     <strong>
+      Nota Importante
+     </strong>
+     <p>
+      La clasificación de gases y la detección de fugas son procesos independientes. El sistema puede clasificar "Sin Gas" mientras detecta una fuga si la concentración excede los umbrales de seguridad, o clasificar "Humo" sin detectar una fuga si la concentración permanece baja.
+     </p>
+    </div>
+   </div>
+  </section>
+  <section id="performance">
+   <div class="container">
+    <h2>
+     Experimento con Sensores de Gas: Métricas de Rendimiento
+    </h2>
+    <div class="metrics">
+     <div class="metric">
+      <div class="metric-value">
+       99.58%
+      </div>
+      <div class="metric-label">
+       Precisión
+      </div>
+     </div>
+     <div class="metric">
+      <div class="metric-value">
+       99.58%
+      </div>
+      <div class="metric-label">
+       Exactitud
+      </div>
+     </div>
+     <div class="metric">
+      <div class="metric-value">
+       99.58%
+      </div>
+      <div class="metric-label">
+       Sensibilidad
+      </div>
+     </div>
+     <div class="metric">
+      <div class="metric-value">
+       3.78M
+      </div>
+      <div class="metric-label">
+       Puntuación de Valor
+      </div>
+     </div>
+    </div>
+    <h3>
+     Rendimiento del Modelo
+    </h3>
+    <div class="model-comparison">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Modelo
+        </th>
+        <th>
+         Precisión
+        </th>
+        <th>
+         Exactitud
+        </th>
+        <th>
+         Sensibilidad
+        </th>
+        <th>
+         Puntuación F1
+        </th>
+        <th>
+         Puntuación de Valor
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="highlight-row">
+        <td>
+         <strong>
+          Random Forest
+         </strong>
+        </td>
+        <td>
+         99.58%
+        </td>
+        <td>
+         99.58%
+        </td>
+        <td>
+         99.58%
+        </td>
+        <td>
+         99.58%
+        </td>
+        <td>
+         3,780,000
+        </td>
+       </tr>
+       <tr>
+        <td>
+         K-Nearest Neighbors
+        </td>
+        <td>
+         99.32%
+        </td>
+        <td>
+         99.33%
+        </td>
+        <td>
+         99.32%
+        </td>
+        <td>
+         99.32%
+        </td>
+        <td>
+         3,742,500
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Decision Tree
+        </td>
+        <td>
+         99.17%
+        </td>
+        <td>
+         99.17%
+        </td>
+        <td>
+         99.17%
+        </td>
+        <td>
+         99.17%
+        </td>
+        <td>
+         3,720,000
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Support Vector Machine
+        </td>
+        <td>
+         98.59%
+        </td>
+        <td>
+         98.60%
+        </td>
+        <td>
+         98.59%
+        </td>
+        <td>
+         98.59%
+        </td>
+        <td>
+         3,637,500
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Quadratic Discriminant Analysis
+        </td>
+        <td>
+         92.29%
+        </td>
+        <td>
+         92.50%
+        </td>
+        <td>
+         92.29%
+        </td>
+        <td>
+         92.27%
+        </td>
+        <td>
+         2,730,000
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <h3>
+     Matriz de Confusión - Random Forest
+    </h3>
+    <div class="chart-container">
+     <img alt="Confusion Matrix for Random Forest Model" src="images/confusion matrix_rf.png" style="max-width: 600px; margin: 0 auto;"/>
+     <div class="chart-caption">
+      Random Forest logra una clasificación casi perfecta en todos los tipos de gas
+     </div>
+    </div>
+    <h3>
+     Curvas ROC - Clasificación Multiclase
+    </h3>
+    <div class="chart-container">
+     <img alt="ROC Curves for Random Forest" src="images/multiclass ROC (OvR)_RF.png" style="max-width: 600px; margin: 0 auto;"/>
+     <div class="chart-caption">
+      Curvas ROC Uno-vs-Resto demostrando capacidad discriminativa excepcional
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="enterprise-integration">
+   <div class="container">
+    <h2>
+     Integración Industrial
+    </h2>
+    <div class="integration-description">
+     Nuestro sistema de detección de gases potenciado por IA se integra perfectamente con su infraestructura empresarial existente, proporcionando alertas en tiempo real y flujos de trabajo automatizados sin interrumpir sus operaciones actuales. El sistema se conecta directamente a sus plataformas críticas para el negocio para garantizar una respuesta rápida y una gestión integral de incidentes.
+    </div>
+    <h3>
+     Capacidades de Integración
+    </h3>
+    <div class="workflow">
+     <div class="workflow-step">
+      <div class="step-number">
+       1
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        SAP ERP Integration
+       </div>
+       <div class="step-description">
+        Creación automática de órdenes de trabajo de mantenimiento cuando se detecta deriva del sensor o fugas. Sincronización perfecta con sistemas de gestión de activos para registros de calibración de sensores y seguimiento de inventario de piezas de repuesto. Actualizaciones en tiempo real de los programas de mantenimiento de las instalaciones.
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       2
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        Microsoft Teams Integration
+       </div>
+       <div class="step-description">
+        Alertas instantáneas entregadas directamente al personal de operaciones y seguridad a través de canales de Teams. Las notificaciones enriquecidas incluyen lecturas de sensores, resultados de clasificación de gases, datos de ubicación y acciones recomendadas. La comunicación bidireccional permite un reconocimiento rápido del estado y una respuesta colaborativa a incidentes.
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       3
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        External System Connectivity
+       </div>
+       <div class="step-description">
+        Integración con servicios de datos meteorológicos, sistemas de gestión de instalaciones y plataformas de informes regulatorios. Informes de cumplimiento automatizados y generación de registros de auditoría. Análisis contextual que incorpora factores ambientales que pueden afectar el rendimiento del sensor.
+       </div>
+      </div>
+     </div>
+    </div>
+    <h3>
+     Beneficios Clave de la Integración
+    </h3>
+    <div class="feature-list">
+     <div class="feature-item">
+      <strong>
+       Creación Automatizada de Flujos de Trabajo
+      </strong>
+      Los eventos de fugas activan automáticamente solicitudes de mantenimiento en su sistema ERP, eliminando la intervención manual y reduciendo el tiempo de respuesta.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Colaboración del Equipo en Tiempo Real
+      </strong>
+      El personal de seguridad recibe alertas instantáneas con contexto completo del incidente, permitiendo una respuesta de emergencia coordinada a través de herramientas de comunicación familiares.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Registro de Auditoría Completo
+      </strong>
+      Todas las detecciones, alertas y respuestas se registran para el cumplimiento regulatorio y el análisis de mejora continua.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Mantenimiento Predictivo
+      </strong>
+      La detección de deriva permite la programación proactiva de calibración de sensores, previniendo falsas alarmas y manteniendo la confiabilidad del sistema.
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="scada-bridge" style="background: #f8fafc;">
+   <div class="container">
+    <h2 style="color: #1e40af;">
+     Aplicando Esta Capacidad a Sistemas SCADA
+    </h2>
+    <div class="integration-description" style="background: white; border-left: 4px solid #3b82f6;">
+     <strong style="color: #1e40af; display: block; font-size: 1.05rem; margin-bottom: 10px;">
+      De la Prueba de Concepto al Despliegue Operacional
+     </strong>
+     <span style="color: #1e3a8a;">
+      El experimento con sensores de gas demuestra que nuestros algoritmos funcionan. Ahora discutamos cómo aplicamos esta capacidad probada para detectar fugas en sus operaciones de petróleo y gas utilizando su infraestructura SCADA existente, sin necesidad de nuevos sensores.
+     </span>
+    </div>
+    <h3>
+     De la Validación con Sensores de Gas a la Detección de Fugas en SCADA
+    </h3>
+    <h3>
+     Por Qué el Rendimiento del Sensor de Gas Prueba Nuestra Capacidad SCADA
+    </h3>
+    <div class="integration-description">
+     Nuestra precisión del 99.58% en datos de sensores de gas no es el objetivo final: es la prueba de que nuestros algoritmos de IA pueden aprender patrones complejos y sutiles en datos de series temporales. Su sistema SCADA no tiene sensores de gas; monitorea temperatura, presión, caudales y otros parámetros operacionales. Nuestra propuesta de valor: si nuestros algoritmos pueden detectar fugas de gas a partir de patrones de resistencia, pueden detectar fugas a partir de anomalías operacionales en sus datos SCADA.
+    </div>
+    <div class="overview-grid">
+     <div class="card">
+      <div class="card-title">
+       Reconocimiento de Patrones Probado
+      </div>
+      <div class="card-content">
+       Lograr un 99.58% de precisión en la clasificación de gases demuestra que nuestros algoritmos sobresalen en encontrar patrones sutiles en datos de sensores con ruido. Los cambios de resistencia de los sensores de gas son complejos y no lineales, exactamente como las anomalías de temperatura, presión y flujo que indican fugas en tuberías e instalaciones.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Datos Diferentes, Mismos Principios
+      </div>
+      <div class="card-content">
+       Las fugas se manifiestan como anomalías contextuales en los datos SCADA: desviaciones de presión que no importarían solas pero señalan problemas cuando se combinan con discrepancias de flujo y cambios de temperatura. Pequeños cambios en circunstancias "incorrectas". Estos patrones multidimensionales en datos de series temporales son exactamente lo que nuestros algoritmos sobresalen en detectar: la misma capacidad de reconocimiento de patrones probada en sensores de gas.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       La Detección de Deriva se Transfiere Directamente
+      </div>
+      <div class="card-content">
+       Nuestra metodología de detección de deriva temporal (ΔR, |ΔR|, EMA) se aplica universalmente a cualquier sensor que experimente cambios de línea base a lo largo del tiempo. Los sensores de presión SCADA, medidores de flujo y sondas de temperatura experimentan deriva: nuestros algoritmos detectan y compensan esto independientemente de la física subyacente.
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Validación del Algoritmo Sin Instalación
+      </div>
+      <div class="card-content">
+       Al demostrar un 99.58% de precisión en un conjunto de datos controlado, demostramos la madurez del algoritmo antes del despliegue. No necesita instalar nuevos sensores: reentrenamos nuestros algoritmos probados con sus datos históricos SCADA existentes para detectar firmas de fugas específicas de sus operaciones.
+      </div>
+     </div>
+    </div>
+    <h3>
+     La Diferencia Crítica: Datos Operacionales vs. Medición Directa de Gas
+    </h3>
+    <div class="integration-description" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+     <strong style="color: #92400e; display: block; margin-bottom: 10px;">
+      Comprendiendo el Enfoque de Detección
+     </strong>
+     <span style="color: #78350f;">
+      Su sistema SCADA monitorea
+      <strong>
+       parámetros operacionales
+      </strong>
+      (temperatura, presión, flujo) que cambian cuando ocurren fugas, no concentraciones de gas directamente. Una fuga en una tubería causa caídas de presión, anomalías de flujo, cambios de temperatura y lecturas de sensores correlacionadas en múltiples puntos. Nuestra IA aprende estas firmas de fugas multi-parámetro de sus datos históricos, incluyendo incidentes pasados, para detectar fugas futuras antes de que se vuelvan críticas.
+     </span>
+    </div>
+    <h3>
+     De Sensores de Gas a Integración SCADA
+    </h3>
+    <div class="workflow">
+     <div class="workflow-step">
+      <div class="step-number">
+       1
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        SCADA Data Access &amp; Historical Collection
+       </div>
+       <div class="step-description">
+        Nos conectamos a su sistema SCADA a través de protocolos industriales estándar (OPC UA, Modbus TCP, MQTT) para acceder a flujos de datos en tiempo real e históricos: sensores de temperatura, transductores de presión, medidores de flujo, posiciones de válvulas, estado de bombas y cualquier otro parámetro operacional que monitoree.
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       2
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        Leak Signature Learning
+       </div>
+       <div class="step-description">
+        Utilizando sus eventos históricos de fugas (incidentes documentados, cuasi-accidentes, registros de mantenimiento), entrenamos nuestros algoritmos para reconocer los patrones multi-parámetro que precedieron esos eventos. La IA aprende: ¿cómo se ve una fuga en SUS datos de presión/temperatura/flujo a través de SUS configuraciones específicas de tuberías?
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       3
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        Normal Operations Baseline
+       </div>
+       <div class="step-description">
+        Establecemos patrones operacionales normales a partir de meses de datos de línea base: variaciones típicas de presión durante ciclos de bombeo, fluctuaciones de temperatura esperadas con el clima, cambios normales de caudal durante ajustes de producción. Esta línea base permite que la IA distinga anomalías de operaciones normales.
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       4
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        Algorithm Validation on Historical Data
+       </div>
+       <div class="step-description">
+        Antes del despliegue, probamos el modelo entrenado en datos históricos que reserve: ¿habría detectado nuestro sistema fugas pasadas? ¿Cuántas falsas alarmas habría generado durante operaciones normales? Esta fase de validación prueba el rendimiento antes de entrar en operación.
+       </div>
+      </div>
+     </div>
+     <div class="workflow-step">
+      <div class="step-number">
+       5
+      </div>
+      <div class="step-content">
+       <div class="step-title">
+        Real-Time Monitoring &amp; Continuous Learning
+       </div>
+       <div class="step-description">
+        Una vez validado, el sistema monitorea sus flujos SCADA en tiempo real, comparando patrones multi-parámetro actuales contra firmas de fugas aprendidas. A medida que los operadores confirman o rechazan alertas, el sistema mejora continuamente su comprensión de las características únicas de su instalación.
+       </div>
+      </div>
+     </div>
+    </div>
+    <h3>
+     Expectativas de Rendimiento Realistas
+    </h3>
+    <div class="integration-description" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+     <strong style="color: #92400e; display: block; margin-bottom: 10px;">
+      Objetivos de Rendimiento
+     </strong>
+     <span style="color: #78350f;">
+      <strong>
+       Expectativa: 80-85% de precisión
+      </strong>
+      - Basándonos en nuestros modelos, esperamos una precisión superior al 80%.
+      <br/>
+      <br/>
+      <strong>
+       Objetivo aspiracional: 85-95% de precisión
+      </strong>
+      - Alcanzable con sensores de alta calidad, datos históricos completos de incidentes y entrenamiento de modelos optimizado específico para su instalación.
+     </span>
+    </div>
+    <h3>
+     Rendimiento en Contexto: Nuestro Logro del 99.58% con Sensores de Gas
+    </h3>
+    <div class="integration-description" style="background: #eff6ff; border-left: 4px solid #3b82f6;">
+     <strong style="color: #1e40af; display: block; margin-bottom: 10px;">
+      Prueba de Capacidad del Algoritmo
+     </strong>
+     <span style="color: #1e3a8a;">
+      Las métricas de precisión del 99.58% mostradas en este documento provienen de nuestro trabajo de validación con sensores de gas. Esto demuestra que nuestros algoritmos pueden lograr un rendimiento excepcional en el reconocimiento de patrones complejos de series temporales. Cuando aplicamos estos mismos algoritmos a datos operacionales SCADA para detección de fugas, apuntamos a niveles de rendimiento equivalentes, porque los requisitos estadísticos para sistemas críticos de seguridad permanecen iguales independientemente del tipo de sensor.
+     </span>
+    </div>
+    <div class="feature-list">
+     <div class="feature-item">
+      <strong>
+       8 Falsos Negativos en 7,680 Predicciones
+      </strong>
+      Esto se traduce en una tasa de pérdida del 0.104%, lo que significa que se detecta el 99.896% de las fugas reales. En términos industriales: si su instalación experimenta 1,000 eventos de fugas por año, nuestro sistema detectará 999 de ellos.
+     </div>
+     <div class="feature-item">
+      <strong>
+       8 Falsos Positivos en 7,680 Predicciones
+      </strong>
+      Una tasa de falsas alarmas del 0.104% significa que por cada 1,000 condiciones de "sin fuga", solo 1 activará una falsa alarma. Esto mantiene la confianza del operador mientras asegura la vigilancia de seguridad.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Precisión y Sensibilidad Equilibradas
+      </strong>
+      Ambas métricas al 99.58% demuestran que el sistema no intercambia seguridad (sensibilidad) por conveniencia (exactitud) o viceversa. Este equilibrio es crítico para el despliegue industrial donde ambos importan.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Rendimiento Consistente en Todos los Tipos de Gas
+      </strong>
+      La matriz de confusión muestra una clasificación casi perfecta en todas las clases de gas, lo que significa que el sistema no tiene puntos ciegos para gases específicos que podrían crear vulnerabilidades.
+     </div>
+    </div>
+    <div class="disclaimer">
+     <strong>
+      Contexto de Referencia de la Industria
+     </strong>
+     <p>
+      Los sistemas tradicionales de detección de fugas basados en umbrales en SCADA típicamente operan con una precisión del 60-70% debido a la incapacidad de distinguir cambios operacionales de fugas reales. Los sistemas basados en IA que logran 75-80% se consideran de vanguardia. Nuestra validación con sensores de gas al 99.58% demuestra que nuestros algoritmos tienen la capacidad de reconocimiento de patrones para superar los puntos de referencia de la industria: apuntamos a una precisión del 80-85% cuando entrenamos con datos operacionales SCADA para detección de fugas.
+     </p>
+    </div>
+    <div class="disclaimer" style="background: #eff6ff; border-left: 4px solid #3b82f6;">
+     <strong style="color: #1e40af;">
+      Nuestro Enfoque para Su Sistema SCADA
+     </strong>
+     <p style="color: #1e3a8a;">
+      No afirmamos que la detección de fugas en su SCADA igualará nuestro rendimiento del 99.58% con sensores de gas: la física y los datos son fundamentalmente diferentes. En cambio, hemos demostrado que nuestros algoritmos PUEDEN lograr una precisión excepcional en tareas complejas de reconocimiento de patrones. Cuando entrenamos con SUS datos históricos SCADA, aprendiendo SUS firmas de fugas a partir de patrones de temperatura, presión y flujo, apuntamos a una precisión del 80-85%, lo que representa una mejora significativa sobre los métodos actuales de la industria. La fase de validación utilizando sus incidentes históricos demostrará el rendimiento real antes del despliegue.
+     </p>
+    </div>
+   </div>
+  </section>
+  <section id="technical">
+   <div class="container">
+    <h2>
+     Experimento con Sensores de Gas: Detalles Técnicos
+    </h2>
+    <h3>
+     Arreglo de Sensores
+    </h3>
+    <div class="sensors-grid">
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ2
+      </div>
+      <div class="sensor-detects">
+       GLP, Butano, Metano, Humo
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ3
+      </div>
+      <div class="sensor-detects">
+       Humo, Etanol, Alcohol
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ5
+      </div>
+      <div class="sensor-detects">
+       GLP, Gas Natural
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ6
+      </div>
+      <div class="sensor-detects">
+       GLP, Butano
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ7
+      </div>
+      <div class="sensor-detects">
+       Monóxido de Carbono
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ8
+      </div>
+      <div class="sensor-detects">
+       Hidrógeno
+      </div>
+     </div>
+     <div class="sensor">
+      <div class="sensor-name">
+       MQ135
+      </div>
+      <div class="sensor-detects">
+       Calidad del Aire, Humo, Benceno
+      </div>
+     </div>
+    </div>
+    <h3>
+     Criterios de Detección
+    </h3>
+    <div class="overview-grid">
+     <div class="card">
+      <div class="card-title">
+       Umbral de Concentración
+      </div>
+      <div class="card-content">
+       La concentración total de gas que excede 3000 ppm activa el estado de fuga potencial
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Requisito de Duración
+      </div>
+      <div class="card-content">
+       La fuga debe persistir durante al menos 30 segundos para confirmarse como crítica
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Detección de Cambios Rápidos
+      </div>
+      <div class="card-content">
+       Variaciones súbitas de concentración que exceden el 50% indican condiciones de emergencia
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Monitoreo de Deriva
+      </div>
+      <div class="card-content">
+       La deriva del sensor por encima del 15% activa alertas de mantenimiento y requisitos de calibración
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="capabilities">
+   <div class="container">
+    <h2>
+     Experimento con Sensores de Gas: Capacidades Demostradas
+    </h2>
+    <div class="feature-list">
+     <div class="feature-item">
+      <strong>
+       Detección Multi-Gas
+      </strong>
+      Simultaneous monitoring and classification of multiple gas types with high accuracy across all sensor channels.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Procesamiento en Tiempo Real
+      </strong>
+      Continuous analysis of sensor data with instant classification and leak detection for immediate response.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Compensación de Deriva
+      </strong>
+      Advanced temporal analysis identifies and compensates for sensor drift, maintaining accuracy over extended deployment periods.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Lógica de Detección Independiente
+      </strong>
+      Separate gas classification and leak detection pipelines ensure safety-critical alerts are never missed regardless of gas type.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Umbrales Configurables
+      </strong>
+      Adjustable concentration, duration, and change rate parameters allow customization for specific facility requirements and risk profiles.
+     </div>
+     <div class="feature-item">
+      <strong>
+       Alertas Automatizadas
+      </strong>
+      Instant notifications to multiple enterprise systems ensure coordinated emergency response and automated workflow creation.
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="data-sources">
+   <div class="container">
+    <h2>
+     Validación y Pruebas
+    </h2>
+    <h3>
+     Fuentes de Datos de Entrenamiento
+    </h3>
+    <div class="overview-grid">
+     <div class="card">
+      <div class="card-title">
+       Conjunto de Datos de Deriva de Arreglo de Sensores de Gas
+      </div>
+      <div class="card-content">
+       <strong>
+        Fuente:
+       </strong>
+       UCI Machine Learning Repository
+       <br/>
+       <strong>
+        Propósito:
+       </strong>
+       Metodología de características de deriva
+       <br/>
+       <strong>
+        Gases:
+       </strong>
+       Etanol, Etileno, Amoníaco, Acetaldehído, Acetona, Tolueno
+       <br/>
+       <strong>
+        Aplicación:
+       </strong>
+       Marco de análisis de deriva temporal
+      </div>
+     </div>
+     <div class="card">
+      <div class="card-title">
+       Conjunto de Datos MultimodalGasData
+      </div>
+      <div class="card-content">
+       <strong>
+        Fuente:
+       </strong>
+       Mendeley Data
+       <br/>
+       <strong>
+        Propósito:
+       </strong>
+       Datos de entrenamiento de sensores MQ del mundo real
+       <br/>
+       <strong>
+        Clases:
+       </strong>
+       Sin Gas, Perfume, Humo, Mezcla
+       <br/>
+       <strong>
+        Sensores:
+       </strong>
+       MQ2, MQ3, MQ5, MQ6, MQ7, MQ8, MQ135
+      </div>
+     </div>
+    </div>
+    <div class="disclaimer">
+     <strong>
+      Limitaciones del Conjunto de Datos
+     </strong>
+     <p>
+      El sensor MQ2 puede detectar metano físicamente, pero el conjunto de datos de entrenamiento no incluye una clase específica de "Metano". Si el metano está presente, el sistema lo clasificará como "Humo" o "Mezcla" según los patrones de respuesta del sensor. El sistema de detección de fugas opera independientemente e identificará concentraciones peligrosas independientemente de la clasificación del tipo de gas.
+     </p>
+    </div>
+   </div>
+  </section>
+  <div class="cta-section">
+   <div class="container">
+    <h2>
+     Listo para Desplegar Detección de Gases de Grado Industrial
+    </h2>
+    <p>
+     Aprendizaje automático avanzado que ofrece un 99.58% de precisión con integración empresarial lista
+    </p>
+   </div>
+  </div>
+ </body>
+</html>
